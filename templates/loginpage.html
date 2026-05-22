@@ -1,0 +1,749 @@
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Exam Proctoring - Login</title>#}
+{#    <style>#}
+{#        * {#}
+{#            margin: 0;#}
+{#            padding: 0;#}
+{#            box-sizing: border-box;#}
+{#        }#}
+{##}
+{#        body {#}
+{#            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;#}
+{#            background: linear-gradient(135deg, #2c5364 0%, #2c5364 100%);#}
+{#            min-height: 100vh;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            justify-content: center;#}
+{#            padding: 20px;#}
+{#        }#}
+{##}
+{#        .login-container {#}
+{#            background: white;#}
+{#            border-radius: 20px;#}
+{#            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);#}
+{#            overflow: hidden;#}
+{#            max-width: 900px;#}
+{#            width: 100%;#}
+{#            display: flex;#}
+{#        }#}
+{##}
+{#        .login-left {#}
+{#            flex: 1;#}
+{#            background: linear-gradient(135deg, #2c5364 0%, #2c5364 100%);#}
+{#            padding: 60px 40px;#}
+{#            color: white;#}
+{#            display: flex;#}
+{#            flex-direction: column;#}
+{#            justify-content: center;#}
+{#        }#}
+{##}
+{#        .login-left h1 {#}
+{#            font-size: 32px;#}
+{#            margin-bottom: 20px;#}
+{#        }#}
+{##}
+{#        .login-left p {#}
+{#            font-size: 16px;#}
+{#            line-height: 1.6;#}
+{#            opacity: 0.9;#}
+{#        }#}
+{##}
+{#        .feature-list {#}
+{#            margin-top: 30px;#}
+{#        }#}
+{##}
+{#        .feature-item {#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            margin-bottom: 15px;#}
+{#        }#}
+{##}
+{#        .feature-item svg {#}
+{#            width: 20px;#}
+{#            height: 20px;#}
+{#            margin-right: 12px;#}
+{#        }#}
+{##}
+{#        .login-right {#}
+{#            flex: 1;#}
+{#            padding: 60px 40px;#}
+{#        }#}
+{##}
+{#        .login-header {#}
+{#            text-align: center;#}
+{#            margin-bottom: 40px;#}
+{#        }#}
+{##}
+{#        .login-header h2 {#}
+{#            color: #2c5364;#}
+{#            font-size: 28px;#}
+{#            margin-bottom: 10px;#}
+{#        }#}
+{##}
+{#        .login-header p {#}
+{#            color: #2c5364;#}
+{#            font-size: 14px;#}
+{#        }#}
+{##}
+{#        .form-group {#}
+{#            margin-bottom: 25px;#}
+{#        }#}
+{##}
+{#        label {#}
+{#            display: block;#}
+{#            color: #2c5364;#}
+{#            font-weight: 500;#}
+{#            margin-bottom: 8px;#}
+{#            font-size: 14px;#}
+{#        }#}
+{##}
+{#        input {#}
+{#            width: 100%;#}
+{#            padding: 14px 16px;#}
+{#            border: 2px solid #e0e0e0;#}
+{#            border-radius: 10px;#}
+{#            font-size: 15px;#}
+{#            transition: all 0.3s;#}
+{#            outline: none;#}
+{#        }#}
+{##}
+{#        input:focus {#}
+{#            border-color: #2c5364;#}
+{#            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);#}
+{#        }#}
+{##}
+{#        .forgot-password {#}
+{#            text-align: right;#}
+{#            margin-top: 10px;#}
+{#        }#}
+{##}
+{#        .forgot-password a {#}
+{#            color: #2c5364;#}
+{#            text-decoration: none;#}
+{#            font-size: 14px;#}
+{#            transition: color 0.3s;#}
+{#        }#}
+{##}
+{#        .forgot-password a:hover {#}
+{#            color: #2c5364;#}
+{#        }#}
+{##}
+{#        .login-button {#}
+{#            width: 100%;#}
+{#            padding: 16px;#}
+{#            background: linear-gradient(135deg, #2c5364 0%, #2c5364 100%);#}
+{#            color: white;#}
+{#            border: none;#}
+{#            border-radius: 10px;#}
+{#            font-size: 16px;#}
+{#            font-weight: 600;#}
+{#            cursor: pointer;#}
+{#            transition: transform 0.2s, box-shadow 0.3s;#}
+{#            margin-top: 10px;#}
+{#        }#}
+{##}
+{#        .login-button:hover {#}
+{#            transform: translateY(-2px);#}
+{#            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);#}
+{#        }#}
+{##}
+{#        .login-button:active {#}
+{#            transform: translateY(0);#}
+{#        }#}
+{##}
+{#        .divider {#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            margin: 30px 0;#}
+{#        }#}
+{##}
+{#        .divider::before,#}
+{#        .divider::after {#}
+{#            content: '';#}
+{#            flex: 1;#}
+{#            height: 1px;#}
+{#            background: #e0e0e0;#}
+{#        }#}
+{##}
+{#        .divider span {#}
+{#            padding: 0 15px;#}
+{#            color: #999;#}
+{#            font-size: 14px;#}
+{#        }#}
+{##}
+{#        .signup-link {#}
+{#            text-align: center;#}
+{#            margin-top: 20px;#}
+{#            color: #666;#}
+{#            font-size: 14px;#}
+{#        }#}
+{##}
+{#        .signup-link a {#}
+{#            color: #667eea;#}
+{#            text-decoration: none;#}
+{#            font-weight: 600;#}
+{#        }#}
+{##}
+{#        .signup-link a:hover {#}
+{#            text-decoration: underline;#}
+{#        }#}
+{##}
+{#        @media (max-width: 768px) {#}
+{#            .login-container {#}
+{#                flex-direction: column;#}
+{#            }#}
+{##}
+{#            .login-left {#}
+{#                padding: 40px 30px;#}
+{#            }#}
+{##}
+{#            .login-right {#}
+{#                padding: 40px 30px;#}
+{#            }#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body>#}
+{#    <div class="login-container">#}
+{#        <div class="login-left">#}
+{#            <h1>Secure Exam Proctoring</h1>#}
+{#            <p>Advanced AI-powered monitoring system ensuring academic integrity and fairness in online examinations.</p>#}
+{##}
+{#            <div class="feature-list">#}
+{#                <div class="feature-item">#}
+{#                    <svg fill="currentColor" viewBox="0 0 20 20">#}
+{#                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>#}
+{#                    </svg>#}
+{#                    <span>Real-time monitoring</span>#}
+{#                </div>#}
+{#                <div class="feature-item">#}
+{#                    <svg fill="currentColor" viewBox="0 0 20 20">#}
+{#                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>#}
+{#                    </svg>#}
+{#                    <span>Identity verification</span>#}
+{#                </div>#}
+{#                <div class="feature-item">#}
+{#                    <svg fill="currentColor" viewBox="0 0 20 20">#}
+{#                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>#}
+{#                    </svg>#}
+{#                    <span>Secure browser environment</span>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="login-right">#}
+{#            <div class="login-header">#}
+{#                <h2>Welcome Back</h2>#}
+{#                <p>Enter your credentials to access the proctoring system</p>#}
+{#            </div>#}
+{##}
+{#            <form id="loginForm" action="/myapp/login_post/" method="post">{% csrf_token %}#}
+{#                <div class="form-group">#}
+{#                    <label for="email">Username</label>#}
+{#                    <input type="text" id="email" name="username" placeholder="Enter your email" required>#}
+{#                </div>#}
+{##}
+{#                <div class="form-group">#}
+{#                    <label for="password">Password</label>#}
+{#                    <input type="password" id="password" name="password" placeholder="Enter your password" required>#}
+{#                </div>#}
+{##}
+{#                <div class="forgot-password">#}
+{#                    <a href="#forgot">Forgot Password?</a>#}
+{#                </div>#}
+{##}
+{#                <button type="submit" class="login-button">Sign In</button>#}
+{#            </form>#}
+{##}
+{#            <div class="divider">#}
+{#                <span>OR</span>#}
+{#            </div>#}
+{##}
+{#            <div class="signup-link">#}
+{#                Don't have an account? <a href="#signup">Sign Up</a>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <script>#}
+{#        document.getElementById('loginForm').addEventListener('submit', function(e) {#}
+{#            e.preventDefault();#}
+{##}
+{#            const email = document.getElementById('email').value;#}
+{#            const password = document.getElementById('password').value;#}
+{##}
+{#            // Simulate login process#}
+{#            if (email && password) {#}
+{#                alert('Login successful! Redirecting to exam dashboard...');#}
+{#                // In a real application, this would authenticate with a backend#}
+{#            }#}
+{#        });#}
+{#    </script>#}
+{#</body>#}
+{#</html>#}
+
+
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Exam Proctoring - Login</title>#}
+{##}
+{#    <style>#}
+{#        *{margin:0;padding:0;box-sizing:border-box;}#}
+{#        body{#}
+{#            font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;#}
+{#            background:#2c5364;#}
+{#            min-height:100vh;#}
+{#            display:flex;#}
+{#            align-items:center;#}
+{#            justify-content:center;#}
+{#        }#}
+{#        .login-container{#}
+{#            background:white;#}
+{#            border-radius:20px;#}
+{#            width:900px;#}
+{#            display:flex;#}
+{#            overflow:hidden;#}
+{#        }#}
+{#        .login-left{#}
+{#            flex:1;#}
+{#            background:#2c5364;#}
+{#            padding:60px 40px;#}
+{#            color:white;#}
+{#        }#}
+{#        .login-right{#}
+{#            flex:1;#}
+{#            padding:60px 40px;#}
+{#        }#}
+{#        h2{color:#2c5364;}#}
+{#        .form-group{margin-bottom:20px;}#}
+{#        label{display:block;margin-bottom:5px;color:#2c5364;}#}
+{#        input{#}
+{#            width:100%;#}
+{#            padding:12px;#}
+{#            border:1px solid #ccc;#}
+{#            border-radius:8px;#}
+{#        }#}
+{#        .login-button{#}
+{#            width:100%;#}
+{#            padding:14px;#}
+{#            background:#2c5364;#}
+{#            color:white;#}
+{#            border:none;#}
+{#            border-radius:8px;#}
+{#            cursor:pointer;#}
+{#        }#}
+{#        .login-button:hover{opacity:0.9;}#}
+{#        .error{color:red;text-align:center;margin-bottom:10px;}#}
+{#    </style>#}
+{#</head>#}
+{##}
+{#<body>#}
+{##}
+{#<div class="login-container">#}
+{##}
+{#    <div class="login-left">#}
+{#        <h1>Secure Exam Proctoring</h1>#}
+{#        <p>AI-powered monitoring for online exams.</p>#}
+{#    </div>#}
+{##}
+{#    <div class="login-right">#}
+{#        <h2>Welcome Back</h2>#}
+{#        <p>Please login to continue</p><br>#}
+{##}
+{#        <!-- Django messages -->#}
+{#        {% if messages %}#}
+{#            {% for message in messages %}#}
+{#                <div class="error">{{ message }}</div>#}
+{#            {% endfor %}#}
+{#        {% endif %}#}
+{##}
+{#        <form action="/myapp/login_post/" method="post">#}
+{#            {% csrf_token %}#}
+{##}
+{#            <div class="form-group">#}
+{#                <label>Username</label>#}
+{#                <input type="text" name="username" required>#}
+{#            </div>#}
+{##}
+{#            <div class="form-group">#}
+{#                <label>Password</label>#}
+{#                <input type="password" name="password" required>#}
+{#            </div>#}
+{##}
+{#            <button type="submit" class="login-button">Sign In</button>#}
+{#        </form>#}
+{##}
+{#    </div>#}
+{#</div>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Proctoring - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+{#            background: linear-gradient(135deg, #2c5364 0%, #2c5364 100%);#}
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 24px;
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #2c5364 0%, #2c5364 100%);
+            padding: 60px 50px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-left::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .login-left::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .login-left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-left h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .login-left p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            margin-top: 30px;
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            background: rgba(255, 255, 255, 0.2);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .login-right {
+            flex: 1;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-header {
+            margin-bottom: 40px;
+        }
+
+        .login-header h2 {
+            color: #2c5364;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #2c5364;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2c5364;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2c5364 0%, #2c5364 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #e53e3e;
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #2c5364;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                border-radius: 16px;
+            }
+
+            .login-left {
+                padding: 40px 30px;
+                text-align: center;
+            }
+
+            .login-left h1 {
+                font-size: 1.8rem;
+            }
+
+            .login-left p {
+                font-size: 1rem;
+            }
+
+            .feature-list {
+                display: none;
+            }
+
+            .login-right {
+                padding: 40px 30px;
+            }
+
+            .login-header h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .login-left {
+                padding: 30px 20px;
+            }
+
+            .login-left h1 {
+                font-size: 1.5rem;
+            }
+
+            .login-right {
+                padding: 30px 20px;
+            }
+
+            .login-header h2 {
+                font-size: 1.4rem;
+            }
+
+            input {
+                padding: 12px 14px;
+            }
+
+            .login-button {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+        <div class="login-left-content">
+            <h1>Secure Exam Proctoring</h1>
+            <p>AI-powered monitoring for online exams with advanced security features.</p>
+
+            <ul class="feature-list">
+                <li>Real-time face detection</li>
+                <li>Advanced fraud prevention</li>
+                <li>Automated monitoring</li>
+                <li>Instant alerts & reporting</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="login-right">
+        <div class="login-header">
+            <h2>Welcome Back</h2>
+            <p>Please login to continue to your dashboard</p>
+        </div>
+
+        <!-- Django messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form action="/myapp/login_post/" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-button">Sign In</button>
+
+            <div class="forgot-password">
+                <a href="#">Forgot password?</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1047 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Manage Staff - Exam Proctoring System</title>#}
+{#    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">#}
+{#    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">#}
+{#    <style>#}
+{#        :root {#}
+{#            --primary-color: #0f2027;#}
+{#            --secondary-color: #203a43;#}
+{#            --accent-color: #2c5364;#}
+{#            --light-bg: #f8f9fa;#}
+{#        }#}
+{##}
+{#        body {#}
+{#            background-color: var(--light-bg);#}
+{#            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;#}
+{#        }#}
+{##}
+{#        /* Sidebar */#}
+{#        .sidebar {#}
+{#            position: fixed;#}
+{#            top: 0;#}
+{#            left: 0;#}
+{#            height: 100vh;#}
+{#            width: 260px;#}
+{#            background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);#}
+{#            color: white;#}
+{#            padding-top: 20px;#}
+{#            overflow-y: auto;#}
+{#            transition: all 0.3s;#}
+{#            z-index: 1000;#}
+{#        }#}
+{##}
+{#        .sidebar-header {#}
+{#            padding: 20px;#}
+{#            text-align: center;#}
+{#            border-bottom: 1px solid rgba(255,255,255,0.1);#}
+{#        }#}
+{##}
+{#        .sidebar-header h4 {#}
+{#            margin: 10px 0 5px 0;#}
+{#            font-size: 1.2rem;#}
+{#        }#}
+{##}
+{#        .sidebar-header p {#}
+{#            font-size: 0.85rem;#}
+{#            opacity: 0.8;#}
+{#            margin: 0;#}
+{#        }#}
+{##}
+{#        .nav-menu {#}
+{#            padding: 20px 0;#}
+{#        }#}
+{##}
+{#        .nav-item {#}
+{#            padding: 12px 25px;#}
+{#            cursor: pointer;#}
+{#            transition: all 0.3s;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            color: rgba(255,255,255,0.8);#}
+{#            text-decoration: none;#}
+{#        }#}
+{##}
+{#        .nav-item:hover, .nav-item.active {#}
+{#            background: rgba(255,255,255,0.1);#}
+{#            color: white;#}
+{#            border-left: 4px solid white;#}
+{#        }#}
+{##}
+{#        .nav-item i {#}
+{#            width: 25px;#}
+{#            margin-right: 15px;#}
+{#            font-size: 1.1rem;#}
+{#        }#}
+{##}
+{#        /* Main Content */#}
+{#        .main-content {#}
+{#            margin-left: 260px;#}
+{#            padding: 20px;#}
+{#            transition: all 0.3s;#}
+{#        }#}
+{##}
+{#        /* Top Bar */#}
+{#        .top-bar {#}
+{#            background: white;#}
+{#            padding: 15px 25px;#}
+{#            border-radius: 10px;#}
+{#            box-shadow: 0 2px 10px rgba(0,0,0,0.05);#}
+{#            margin-bottom: 25px;#}
+{#            display: flex;#}
+{#            justify-content: space-between;#}
+{#            align-items: center;#}
+{#        }#}
+{##}
+{#        .top-bar h2 {#}
+{#            margin: 0;#}
+{#            font-size: 1.5rem;#}
+{#            color: var(--primary-color);#}
+{#        }#}
+{##}
+{#        .breadcrumb {#}
+{#            background: transparent;#}
+{#            padding: 0;#}
+{#            margin: 0;#}
+{#            font-size: 0.9rem;#}
+{#        }#}
+{##}
+{#        .breadcrumb-item a {#}
+{#            color: #6c757d;#}
+{#            text-decoration: none;#}
+{#        }#}
+{##}
+{#        .breadcrumb-item.active {#}
+{#            color: var(--primary-color);#}
+{#        }#}
+{##}
+{#        /* Content Section */#}
+{#        .content-section {#}
+{#            background: white;#}
+{#            border-radius: 10px;#}
+{#            padding: 25px;#}
+{#            box-shadow: 0 2px 10px rgba(0,0,0,0.05);#}
+{#            margin-bottom: 25px;#}
+{#        }#}
+{##}
+{#        .content-header {#}
+{#            display: flex;#}
+{#            justify-content: space-between;#}
+{#            align-items: center;#}
+{#            margin-bottom: 20px;#}
+{#            padding-bottom: 15px;#}
+{#            border-bottom: 2px solid #e0e0e0;#}
+{#        }#}
+{##}
+{#        .content-header h4 {#}
+{#            margin: 0;#}
+{#            color: var(--primary-color);#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            gap: 10px;#}
+{#        }#}
+{##}
+{#        /* Search and Filter Bar */#}
+{#        .filter-bar {#}
+{#            display: flex;#}
+{#            gap: 15px;#}
+{#            margin-bottom: 20px;#}
+{#            flex-wrap: wrap;#}
+{#        }#}
+{##}
+{#        .search-box {#}
+{#            flex: 1;#}
+{#            min-width: 250px;#}
+{#            position: relative;#}
+{#        }#}
+{##}
+{#        .search-box input {#}
+{#            width: 100%;#}
+{#            padding: 10px 15px 10px 40px;#}
+{#            border: 1px solid #ddd;#}
+{#            border-radius: 8px;#}
+{#            transition: all 0.3s;#}
+{#        }#}
+{##}
+{#        .search-box input:focus {#}
+{#            outline: none;#}
+{#            border-color: var(--accent-color);#}
+{#            box-shadow: 0 0 0 3px rgba(44, 83, 100, 0.1);#}
+{#        }#}
+{##}
+{#        .search-box i {#}
+{#            position: absolute;#}
+{#            left: 15px;#}
+{#            top: 50%;#}
+{#            transform: translateY(-50%);#}
+{#            color: #999;#}
+{#        }#}
+{##}
+{#        /* Add Button */#}
+{#        .btn-add {#}
+{#            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));#}
+{#            color: white;#}
+{#            border: none;#}
+{#            padding: 10px 25px;#}
+{#            border-radius: 8px;#}
+{#            display: flex;#}
+{#            align-items: center;#}
+{#            gap: 8px;#}
+{#            cursor: pointer;#}
+{#            transition: all 0.3s;#}
+{#            text-decoration: none;#}
+{#        }#}
+{##}
+{#        .btn-add:hover {#}
+{#            transform: translateY(-2px);#}
+{#            box-shadow: 0 5px 15px rgba(0,0,0,0.2);#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        /* Table Styles */#}
+{#        .table-responsive {#}
+{#            border-radius: 10px;#}
+{#            overflow: hidden;#}
+{#        }#}
+{##}
+{#        .staff-table {#}
+{#            margin: 0;#}
+{#            width: 100%;#}
+{#        }#}
+{##}
+{#        .staff-table thead {#}
+{#            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        .staff-table thead th {#}
+{#            border: none;#}
+{#            padding: 15px;#}
+{#            font-weight: 500;#}
+{#            text-transform: uppercase;#}
+{#            font-size: 0.85rem;#}
+{#            letter-spacing: 0.5px;#}
+{#            text-align: center;#}
+{#            vertical-align: middle;#}
+{#        }#}
+{##}
+{#        .staff-table tbody tr {#}
+{#            transition: all 0.3s;#}
+{#        }#}
+{##}
+{#        .staff-table tbody tr:hover {#}
+{#            background-color: #f8f9fa;#}
+{#            transform: scale(1.01);#}
+{#        }#}
+{##}
+{#        .staff-table tbody td {#}
+{#            padding: 15px;#}
+{#            vertical-align: middle;#}
+{#            border-bottom: 1px solid #e0e0e0;#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        /* Staff Image in Table */#}
+{#        .staff-img-small {#}
+{#            width: 60px;#}
+{#            height: 60px;#}
+{#            border-radius: 8px;#}
+{#            object-fit: cover;#}
+{#            border: 2px solid #e0e0e0;#}
+{#        }#}
+{##}
+{#        /* Action Buttons */#}
+{#        .btn-action {#}
+{#            padding: 6px 15px;#}
+{#            font-size: 0.85rem;#}
+{#            border-radius: 6px;#}
+{#            border: none;#}
+{#            cursor: pointer;#}
+{#            transition: all 0.3s;#}
+{#            margin: 0 3px;#}
+{#            text-decoration: none;#}
+{#            display: inline-block;#}
+{#        }#}
+{##}
+{#        .btn-view {#}
+{#            background: #17a2b8;#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        .btn-view:hover {#}
+{#            background: #138496;#}
+{#            transform: translateY(-2px);#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        .btn-edit {#}
+{#            background: linear-gradient(135deg, #000000, #434343);#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        .btn-edit:hover {#}
+{#            background: linear-gradient(135deg, #1a1a1a, #555555);#}
+{#            transform: translateY(-2px);#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        .btn-delete {#}
+{#            background: #e53935;#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        .btn-delete:hover {#}
+{#            background: #c62828;#}
+{#            transform: translateY(-2px);#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        /* Empty State */#}
+{#        .empty-state {#}
+{#            text-align: center;#}
+{#            padding: 60px 20px;#}
+{#            color: #6c757d;#}
+{#        }#}
+{##}
+{#        .empty-state i {#}
+{#            font-size: 4rem;#}
+{#            margin-bottom: 20px;#}
+{#            opacity: 0.3;#}
+{#        }#}
+{##}
+{#        .empty-state h5 {#}
+{#            margin-bottom: 10px;#}
+{#        }#}
+{##}
+{#        @media (max-width: 768px) {#}
+{#            .sidebar {#}
+{#                width: 0;#}
+{#                padding: 0;#}
+{#            }#}
+{##}
+{#            .main-content {#}
+{#                margin-left: 0;#}
+{#            }#}
+{##}
+{#            .filter-bar {#}
+{#                flex-direction: column;#}
+{#            }#}
+{##}
+{#            .search-box {#}
+{#                min-width: 100%;#}
+{#            }#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body>#}
+{#    <!-- Sidebar -->#}
+{#    <div class="sidebar">#}
+{#        <div class="sidebar-header">#}
+{#            <i class="fas fa-graduation-cap fa-2x"></i>#}
+{#            <h4>HOD Dashboard</h4>#}
+{#            <p>Exam Proctoring System</p>#}
+{#        </div>#}
+{#        <div class="nav-menu">#}
+{#            <a href="/myapp/admin_dashboard/" class="nav-item">#}
+{#                <i class="fas fa-home"></i>#}
+{#                <span>Dashboard</span>#}
+{#            </a>#}
+{#            <a href="/myapp/admin_view_department/" class="nav-item">#}
+{#                <i class="fas fa-building"></i>#}
+{#                <span>View Department</span>#}
+{#            </a>#}
+{#            <a href="/myapp/admin_view_course/" class="nav-item">#}
+{#                <i class="fas fa-book"></i>#}
+{#                <span>View Course</span>#}
+{#            </a>#}
+{#            <a href="/myapp/admin_view_staff/" class="nav-item active">#}
+{#                <i class="fas fa-user-tie"></i>#}
+{#                <span>Staff Management</span>#}
+{#            </a>#}
+{#            <a href="#" class="nav-item">#}
+{#                <i class="fas fa-calendar-alt"></i>#}
+{#                <span>Exam Schedule</span>#}
+{#            </a>#}
+{#            <a href="#" class="nav-item">#}
+{#                <i class="fas fa-video"></i>#}
+{#                <span>Proctoring Sessions</span>#}
+{#            </a>#}
+{#            <a href="#" class="nav-item">#}
+{#                <i class="fas fa-chart-bar"></i>#}
+{#                <span>Reports & Analytics</span>#}
+{#            </a>#}
+{#            <a href="#" class="nav-item">#}
+{#                <i class="fas fa-cog"></i>#}
+{#                <span>Settings</span>#}
+{#            </a>#}
+{#            <a href="#" class="nav-item">#}
+{#                <i class="fas fa-sign-out-alt"></i>#}
+{#                <span>Logout</span>#}
+{#            </a>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Main Content -->#}
+{#    <div class="main-content">#}
+{#        <!-- Top Bar -->#}
+{#        <div class="top-bar">#}
+{#            <div>#}
+{#                <h2>Staff Management</h2>#}
+{#                <nav aria-label="breadcrumb">#}
+{#                    <ol class="breadcrumb">#}
+{#                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>#}
+{#                        <li class="breadcrumb-item active">Staff Management</li>#}
+{#                    </ol>#}
+{#                </nav>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <!-- Main Content Section -->#}
+{#        <div class="content-section">#}
+{#            <div class="content-header">#}
+{#                <h4><i class="fas fa-users"></i> All Staff Members</h4>#}
+{#                <a href="/myapp/admin_add_staff/" class="btn-add">#}
+{#                    <i class="fas fa-plus"></i>#}
+{#                    Add Staff#}
+{#                </a>#}
+{#            </div>#}
+{##}
+{#            <!-- Search and Filter Bar -->#}
+{#            <div class="filter-bar">#}
+{#                <div class="search-box">#}
+{#                    <i class="fas fa-search"></i>#}
+{#                    <input type="text" id="searchInput" placeholder="Search by name, email, phone, or location..." onkeyup="searchTable()">#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <!-- Staff Table -->#}
+{#            <div class="table-responsive">#}
+{#                <table class="table staff-table" id="staffTable">#}
+{#                    <thead>#}
+{#                        <tr>#}
+{#                            <th>Sl No</th>#}
+{#                            <th>Photo</th>#}
+{#                            <th>Name</th>#}
+{#                            <th>Department</th>#}
+{#                            <th>Email</th>#}
+{#                            <th>Phone</th>#}
+{#                            <th>Location</th>#}
+{#                            <th>Qualification</th>#}
+{#                            <th>Experience</th>#}
+{#                            <th>Actions</th>#}
+{#                        </tr>#}
+{#                    </thead>#}
+{#                    <tbody>#}
+{#                        {% for i in data %}#}
+{#                        <tr>#}
+{#                            <td>{{ forloop.counter }}</td>#}
+{#                            <td>#}
+{#                                <img src="/media/{{ i.photo }}" alt="{{ i.staffname }}" class="staff-img-small">#}
+{#                            </td>#}
+{#                            <td><strong>{{ i.staffname }}</strong></td>#}
+{#                            <td>{{ i.DEPARTMENT.department }}</td>#}
+{#                            <td>{{ i.staffemail }}</td>#}
+{#                            <td>{{ i.staffphone }}</td>#}
+{#                            <td>{{ i.place }}, {{ i.district }}</td>#}
+{#                            <td>{{ i.qualification }}</td>#}
+{#                            <td>{{ i.experience }} years</td>#}
+{#                            <td>#}
+{#                                <a href="#" class="btn-action btn-view" title="View Details">#}
+{#                                    <i class="fas fa-eye"></i>#}
+{#                                </a>#}
+{#                                <a href="/myapp/edit_staff/{{ i.id }}" class="btn-action btn-edit" title="Edit">#}
+{#                                    <i class="fas fa-edit"></i>#}
+{#                                </a>#}
+{#                                <a href="/myapp/delete_staff/{{ i.id }}" class="btn-action btn-delete" title="Delete" onclick="return confirm('Are you sure you want to delete {{ i.staffname }}?')">#}
+{#                                    <i class="fas fa-trash"></i>#}
+{#                                </a>#}
+{#                            </td>#}
+{#                        </tr>#}
+{#                        {% empty %}#}
+{#                        <tr>#}
+{#                            <td colspan="10">#}
+{#                                <div class="empty-state">#}
+{#                                    <i class="fas fa-users"></i>#}
+{#                                    <h5>No Staff Found</h5>#}
+{#                                    <p>Start by adding staff members to your department.</p>#}
+{#                                    <a href="/myapp/admin_add_staff/" class="btn-add" style="display: inline-flex; margin-top: 15px;">#}
+{#                                        <i class="fas fa-plus"></i>#}
+{#                                        Add First Staff#}
+{#                                    </a>#}
+{#                                </div>#}
+{#                            </td>#}
+{#                        </tr>#}
+{#                        {% endfor %}#}
+{#                    </tbody>#}
+{#                </table>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>#}
+{#    <script>#}
+{#        // Search functionality#}
+{#        function searchTable() {#}
+{#            const input = document.getElementById('searchInput');#}
+{#            const filter = input.value.toUpperCase();#}
+{#            const table = document.getElementById('staffTable');#}
+{#            const tr = table.getElementsByTagName('tr');#}
+{##}
+{#            for (let i = 1; i < tr.length; i++) {#}
+{#                const td = tr[i].getElementsByTagName('td');#}
+{#                let found = false;#}
+{##}
+{#                for (let j = 0; j < td.length; j++) {#}
+{#                    if (td[j]) {#}
+{#                        const txtValue = td[j].textContent || td[j].innerText;#}
+{#                        if (txtValue.toUpperCase().indexOf(filter) > -1) {#}
+{#                            found = true;#}
+{#                            break;#}
+{#                        }#}
+{#                    }#}
+{#                }#}
+{##}
+{#                tr[i].style.display = found ? '' : 'none';#}
+{#            }#}
+{#        }#}
+{##}
+{#        // Prevent default for placeholder links#}
+{#        document.querySelectorAll('a[href="#"]').forEach(link => {#}
+{#            link.addEventListener('click', function(e) {#}
+{#                if (this.getAttribute('href') === '#') {#}
+{#                    e.preventDefault();#}
+{#                }#}
+{#            });#}
+{#        });#}
+{#    </script>#}
+{#</body>#}
+{#</html>#}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Staff - Exam Proctoring System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f2027;
+            --secondary-color: #203a43;
+            --accent-color: #2c5364;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 260px;
+            background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h4 {
+            margin: 10px 0 5px 0;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left: 4px solid white;
+        }
+
+        .nav-item i {
+            width: 25px;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-item a {
+            color: #6c757d;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--primary-color);
+        }
+
+        /* Content Section */
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .content-header h4 {
+            margin: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Search and Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(44, 83, 100, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* Add Button */
+        .btn-add {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+            overflow-x: auto;
+        }
+
+        .staff-table {
+            margin: 0;
+            width: 100%;
+            min-width: 1200px;
+        }
+
+        .staff-table thead {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+        }
+
+        .staff-table thead th {
+            border: none;
+            padding: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .staff-table tbody tr {
+            transition: all 0.3s;
+        }
+
+        .staff-table tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        .staff-table tbody td {
+            padding: 15px 10px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .staff-table tbody td:last-child {
+            min-width: 180px;
+            white-space: nowrap;
+        }
+
+        /* Staff Image in Table */
+        .staff-img-small {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #e0e0e0;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 2px;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .btn-view {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #000000, #434343);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #1a1a1a, #555555);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e53935;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c62828;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h5 {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                padding: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+  <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-graduation-cap fa-2x"></i>
+            <h4>HOD Dashboard</h4>
+            <p>Exam Proctoring System</p>
+        </div>
+       <div class="nav-menu">
+            <a href="/myapp/adminhome/" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/myapp/admin_view_department/" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>View Department</span>
+            </a>
+            <a href="/myapp/admin_view_course/" class="nav-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>Course</span>
+            </a>
+            <a href="/myapp/view_hall/" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>View hall</span>
+            </a>
+            <a href="/myapp/admin_view_exam/" class="nav-item">
+                <i class="fas fa-video"></i>
+                <span>View exam</span>
+            </a>
+            <a href="/myapp/view_timetable/" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>View timetable</span>
+            </a>
+            <a href="/myapp/admin_view_staff/" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>View Staff</span>
+            </a>
+            <a href="/myapp/logout/" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <h2>Staff Management</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Staff Management</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="content-section">
+            <div class="content-header">
+                <h4><i class="fas fa-users"></i> All Staff Members</h4>
+                <a href="/myapp/admin_add_staff/" class="btn-add">
+                    <i class="fas fa-plus"></i>
+                    Add Staff
+                </a>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, email, phone, or location..." onkeyup="searchTable()">
+                </div>
+            </div>
+
+            <!-- Staff Table -->
+            <div class="table-responsive">
+                <table class="table staff-table" id="staffTable">
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Qualification</th>
+                            <th>Experience</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <img src="/media/{{ i.photo }}" alt="{{ i.staffname }}" class="staff-img-small">
+                            </td>
+                            <td><strong>{{ i.staffname }}</strong></td>
+                            <td>{{ i.DEPARTMENT.department }}</td>
+                            <td>{{ i.staffemail }}</td>
+                            <td>{{ i.staffphone }}</td>
+                            <td>{{ i.place }}, {{ i.district }} {{ i.state }}</td>
+                            <td>{{ i.qualification }}</td>
+                            <td>{{ i.experience }} years</td>
+                            <td>
+{#                                <a href="#" class="btn-action btn-view" title="View Details">#}
+{#                                    <i class="fas fa-eye"></i>#}
+{#                                </a>#}
+                                <a href="/myapp/admin_edit_staff/{{ i.id }}" class="btn-action btn-edit" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="/myapp/admin_delete_staff/{{ i.id }}" class="btn-action btn-delete" title="Delete" onclick="return confirm('Are you sure you want to delete {{ i.staffname }}?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9">
+                                <div class="empty-state">
+                                    <i class="fas fa-users"></i>
+                                    <h5>No Staff Found</h5>
+                                    <p>Start by adding staff members to your department.</p>
+                                    <a href="/myapp/admin_add_staff/" class="btn-add" style="display: inline-flex; margin-top: 15px;">
+                                        <i class="fas fa-plus"></i>
+                                        Add First Staff
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Search functionality
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById('staffTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                const td = tr[i].getElementsByTagName('td');
+                let found = false;
+
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        const txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+
+                tr[i].style.display = found ? '' : 'none';
+            }
+        }
+
+        // Prevent default for placeholder links
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
